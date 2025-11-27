@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ro"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}">
+
+<head>
+  <title></title>
+</head>
+
+<body>
+<section th:fragment="content">
+  <!-- Page Header -->
+  <div class="tm-page-header">
+    <h1 class="page-title">Tickets</h1>
+    <p class="page-subtitle">Manage and track all tickets</p>
+  </div>
+  
+  <div class="tm-card p-3 container-narrow">
+    <div class="panel-header">
+      <h1 class="panel-title">Tickets</h1>
+
+      <div class="panel-actions">
+        <a class="btn btn-outline-secondary btn-sm" th:href="@{/tickets/export}" th:if="${role} == 'ADMIN'">
+          📥 Export CSV
+        </a>
+        <a class="btn btn-primary" th:href="@{/tickets/new}">
+          + New ticket
+        </a>
+      </div>
+    </div>
+
+    <!-- Saved Views + Save View (unified toolbar) -->
+    <div class="tm-savedviews-toolbar" th:if="${savedViews != null}">
+      <form method="get" th:action="@{/tickets}" class="tm-savedviews-select">
+        <label for="savedViewsDropdown" class="form-label me-2">Saved views</label>
+        <select id="savedViewsDropdown" name="savedViewId" class="form-select" onchange="this.form.submit()">
+          <option value="">– Select saved view –</option>
+          <option th:each="v : ${savedViews}"
+                  th:value="${v.id}" th:text="${v.name}">
+          </option>
+        </select>
+      </form>
+
+      <form th:action="@{/tickets/views/save}" method="post" class="tm-savedviews-save" th:if="${role == 'ADMIN'}">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="query" th:value="${'q=' + (q != null and q != '' ? q : '') + '&status=' + (statusSelected != null and statusSelected != 'ALL' ? statusSelected : '') + '&priority=' + (prioritySelected != null and prioritySelected != 'ALL' ? prioritySelected : '') + '&assigned=' + (assignedSelected != null and assignedSelected != 'ALL' ? assignedSelected : '')}" />
+        <label for="saveViewName" class="form-label me-2">Save view as</label>
+        <input id="saveViewName" type="text" class="form-control" name="name" placeholder="Give it a name" />
+        <button id="saveViewBtn" class="btn btn-primary" type="submit">Save View</button>
+      </form>
+    </div>
+
+    <!-- toolbar (search, sorting, filters) -->
+    <form class="row g-3 tm-filters mb-3" th:action="@{/tickets}" method="get">
+      <div class="col-md-3">
+        <input class="form-control" name="q" placeholder="Search title..." th:value="${q}">
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="status">
+          <option value="ALL" th:selected="${statusSelected == 'ALL'}">All Statuses</option>
+          <option th:each="s : ${allStatuses}"
+                  th:value="${s}"
+                  th:selected="${s.name() == statusSelected}"
+                  th:text="${s}">
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="priority">
+          <option value="ALL" th:selected="${prioritySelected == 'ALL'}">All Priorities</option>
+          <option th:each="p : ${allPriorities}"
+                  th:value="${p}"
+                  th:selected="${p == prioritySelected}"
+                  th:text="${p}">
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="assigned">
+          <option value="ALL" th:selected="${assignedSelected == 'ALL'}">All</option>
+          <option value="Me" th:selected="${assignedSelected == 'Me'}">Assigned to Me</option>
+          <option value="Unassigned" th:selected="${assignedSelected == 'Unassigned'}">Unassigned</option>
+        </select>
+      </div>
+      <div class="col-md-1">
+        <select class="form-select" name="size">
+          <option th:each="s : ${#numbers.sequence(10, 50, 10)}"
+                  th:value="${s}" th:text="${s}"
+                  th:selected="${s == size}"></option>
+        </select>
+      </div>
+      <div class="col-md-1">
+        <select class="form-select" name="dir">
+          <option value="DESC" th:selected="${dir == 'DESC'}">DESC</option>
+          <option value="ASC"  th:selected="${dir == 'ASC'}">ASC</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button class="btn btn-primary">Apply</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table tm-table align-middle">
+        <thead>
+        <tr>
+          <th style="width:72px">ID</th>
+          <th>Title</th>
+          <th style="width:160px">Status</th>
+          <th style="width:140px">Priority</th>
+          <th style="width:160px">Assigned</th>
+          <th style="width:220px">Due Time</th>
+          <th class="text-end col-actions" style="width:560px">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t, iterStat : ${page.content}">
+          <td th:text="${(page.number * page.size) + iterStat.count}"></td>
+          <td><a th:href="@{'/tickets/' + ${t.id}}" th:text="${t.title}" th:data-title="${t.title}">title</a></td>
+
+          <td>
+            <span th:replace="~{fragments/tags :: statusBadge(${t.status})}"></span>
+          </td>
+          <td><span th:replace="~{fragments/tags :: priorityBadge(${t.priority})}"></span></td>
+          <td><span th:replace="~{fragments/tags :: userChip(${t.assignedToName})}"></span></td>
+
+          <td>
+            <span th:if="${t.slaDueAt != null}"
+                  th:with="diffMin=${T(java.time.Duration).between(T(java.time.Instant).now(), t.slaDueAt).toMinutes()}">
+              <span class="tm-badge"
+                    th:classappend="${diffMin} >= 0 ? ' sla-ok' : ' sla-breached'"
+                    th:text="${diffMin} >= 0 ?
+                             'On Time (' + ${diffMin} + ' min left)' :
+                             'Overdue (' + ${-diffMin} + ' min late)'">
+                Due
+              </span>
+            </span>
+            <span th:if="${t.slaDueAt == null}" class="text-muted">—</span>
+          </td>
+
+          <td class="text-end tm-actions">
+            <div class="tm-actions">
+              <form th:if="${t.status.name() == 'OPEN' and (role == 'ADMIN' or role == 'AGENT')}"
+                    th:action="@{'/tickets/' + ${t.id} + '/start'}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm tm-btn-start">Start</button>
+              </form>
+
+              <form th:if="${t.status.name() == 'IN_PROGRESS' and (role == 'ADMIN' or role == 'AGENT')}"
+                    th:action="@{'/tickets/' + ${t.id} + '/resolve'}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm tm-btn-resolve">Resolve</button>
+              </form>
+
+              <form th:if="${t.status.name() == 'RESOLVED' and (role == 'ADMIN' or role == 'AGENT')}"
+                    th:action="@{'/tickets/' + ${t.id} + '/close'}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm tm-btn-close">Close</button>
+              </form>
+
+              <form th:if="${(t.status.name() == 'RESOLVED' || t.status.name() == 'CLOSED') and
+                             (role == 'ADMIN' or role == 'AGENT' or t.createdByEmail == username or t.assignedToEmail == username)}"
+                    th:action="@{'/tickets/' + ${t.id} + '/reopen'}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm tm-btn-reopen">Reopen</button>
+              </form>
+
+              <a th:href="@{'/tickets/' + ${t.id} + '/edit'}" class="btn btn-sm tm-btn-edit" 
+                 th:if="${(t.status.name() == 'OPEN' and t.createdByEmail == username) or role == 'ADMIN' or role == 'AGENT'}">Edit</a>
+              
+              <form th:action="@{'/tickets/' + ${t.id} + '/delete'}" method="post"
+                    th:onsubmit="'return confirm(\'Delete ticket #' + ${t.id} + ' ?\');'" th:if="${role == 'ADMIN'}" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm tm-btn-delete">Delete</button>
+              </form>
+              
+              <form th:if="${role == 'ADMIN' or role == 'AGENT'}" 
+                    th:action="@{'/tickets/' + ${t.id} + '/assign'}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button class="btn btn-sm btn-outline-info">Assign to me</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(page.content)}">
+          <td colspan="8" class="text-center py-10 text-slate-400">
+            Nu există tichete încă. <a th:href="@{/tickets/new}" class="underline">Creează unul</a>.
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

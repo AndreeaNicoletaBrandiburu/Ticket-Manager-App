@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ro"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}">
+
+<head>
+  <title>Admin Dashboard</title>
+</head>
+
+<body>
+<section th:fragment="content">
+  <div class="panel">
+    <div class="panel-header">
+      <h1 class="panel-title">📊 Dashboard</h1>
+    </div>
+
+    <!-- Statistici generale -->
+    <div class="card" style="margin-bottom: 16px;">
+      <div style="display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem;">
+        <div class="badge badge-slate">Statistici Generale</div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+        <div style="padding: 16px; background: var(--soft); border-radius: 8px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: bold; color: var(--brand);" th:text="${total}">0</div>
+          <div style="color: var(--muted);">Total Tickete</div>
+        </div>
+        
+        <div style="padding: 16px; background: var(--soft); border-radius: 8px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: bold; color: #f59e0b;" th:text="${open}">0</div>
+          <div style="color: var(--muted);">Active (Open/In Progress)</div>
+        </div>
+        
+        <div style="padding: 16px; background: var(--soft); border-radius: 8px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: bold; color: #10b981;" th:text="${resolved}">0</div>
+          <div style="color: var(--muted);">Rezolvate (Resolved/Closed)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distribuție pe priorități -->
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem;">
+        <div class="badge badge-slate">Distribuție pe Priorități</div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+        <div style="padding: 12px; background: #dcfce7; border-radius: 6px; text-align: center;">
+          <div style="font-size: 1.5rem; font-weight: bold; color: #166534;" th:text="${low}">0</div>
+          <div style="color: #166534; font-size: 0.9rem;">LOW</div>
+        </div>
+        
+        <div style="padding: 12px; background: #fef3c7; border-radius: 6px; text-align: center;">
+          <div style="font-size: 1.5rem; font-weight: bold; color: #92400e;" th:text="${medium}">0</div>
+          <div style="color: #92400e; font-size: 0.9rem;">MEDIUM</div>
+        </div>
+        
+        <div style="padding: 12px; background: #fed7aa; border-radius: 6px; text-align: center;">
+          <div style="font-size: 1.5rem; font-weight: bold; color: #ea580c;" th:text="${high}">0</div>
+          <div style="color: #ea580c; font-size: 0.9rem;">HIGH</div>
+        </div>
+        
+        <div style="padding: 12px; background: #fecaca; border-radius: 6px; text-align: center;">
+          <div style="font-size: 1.5rem; font-weight: bold; color: #dc2626;" th:text="${urgent}">0</div>
+          <div style="color: #dc2626; font-size: 0.9rem;">URGENT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acțiuni rapide -->
+    <div style="margin-top: 24px; text-align: center;">
+      <a class="btn btn-primary" th:href="@{/tickets}">📋 Vezi toate ticketele</a>
+      <a class="btn btn-neutral" th:href="@{/tickets/new}">➕ Ticket nou</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

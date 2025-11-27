@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::content})}">
+<head>
+  <title>My Tickets</title>
+</head>
+<body>
+<section th:fragment="content">
+  <div class="tm-card p-3 container-narrow">
+    <div class="panel-header">
+      <h1 class="panel-title">🎫 My Tickets</h1>
+      <div class="panel-actions">
+        <a class="btn btn-primary" th:href="@{/tickets/new}">
+          + New ticket
+        </a>
+      </div>
+    </div>
+
+    <form class="row g-3 tm-filters mb-3" th:action="@{/tickets}" method="get">
+      <div class="col-md-4">
+        <input class="form-control" name="q" placeholder="Search title..." th:value="${q}">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="status">
+          <option value="ALL" th:selected="${statusSelected == 'ALL'}">All Statuses</option>
+          <option th:each="s : ${allStatuses}"
+                  th:value="${s}"
+                  th:selected="${s.name() == statusSelected}"
+                  th:text="${s}">
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="priority">
+          <option value="ALL" th:selected="${prioritySelected == 'ALL'}">All Priorities</option>
+          <option th:each="p : ${allPriorities}"
+                  th:value="${p}"
+                  th:selected="${p == prioritySelected}"
+                  th:text="${p}">
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary">Search</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table tm-table align-middle">
+        <thead>
+        <tr>
+          <th style="width:72px">ID</th>
+          <th>Title</th>
+          <th style="width:160px">Status</th>
+          <th style="width:140px">Priority</th>
+          <th style="width:160px">Assigned</th>
+          <th style="width:220px">Due Time</th>
+          <th style="width:120px">View</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${page.content}">
+          <td th:text="${t.id}"></td>
+          <td><a th:href="@{'/tickets/' + ${t.id}}" th:text="${t.title}">title</a></td>
+
+          <td>
+            <span th:replace="~{fragments/tags :: statusBadge(${t.status})}"></span>
+          </td>
+          <td><span th:replace="~{fragments/tags :: priorityBadge(${t.priority})}"></span></td>
+          <td><span th:replace="~{fragments/tags :: userChip(${t.assignedToName})}"></span></td>
+
+          <td>
+            <span th:if="${t.slaDueAt != null}"
+                  th:with="diffMin=${T(java.time.Duration).between(T(java.time.Instant).now(), t.slaDueAt).toMinutes()}">
+              <span class="tm-badge"
+                    th:classappend="${diffMin} >= 0 ? ' sla-ok' : ' sla-breached'"
+                    th:text="${diffMin} >= 0 ?
+                             'On Time (' + ${diffMin} + ' min left)' :
+                             'Overdue (' + ${-diffMin} + ' min late)'">
+                Due
+              </span>
+            </span>
+            <span th:if="${t.slaDueAt == null}" class="text-muted">—</span>
+          </td>
+
+          <td>
+            <a th:href="@{'/tickets/' + ${t.id}}" class="btn btn-outline-primary btn-sm">
+              👁️ View
+            </a>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(page.content)}">
+          <td colspan="7" class="text-center py-10 text-slate-400">
+            Nu există tichete încă. <a th:href="@{/tickets/new}" class="underline">Creează unul</a>.
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div th:if="${page.totalPages > 1}" class="d-flex justify-content-center mt-4">
+      <nav>
+        <ul class="pagination">
+          <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+            <a class="page-link" th:href="@{/tickets(page=${page.number - 1}, size=${page.size}, q=${q}, status=${statusSelected}, priority=${prioritySelected})}">Previous</a>
+          </li>
+          <li class="page-item" th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}"
+              th:classappend="${i == page.number} ? 'active'">
+            <a class="page-link" th:href="@{/tickets(page=${i}, size=${page.size}, q=${q}, status=${statusSelected}, priority=${prioritySelected})}" th:text="${i + 1}">1</a>
+          </li>
+          <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+            <a class="page-link" th:href="@{/tickets(page=${page.number + 1}, size=${page.size}, q=${q}, status=${statusSelected}, priority=${prioritySelected})}">Next</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="alert alert-info mt-4">
+      <h6 class="alert-heading">💡 How it works</h6>
+      <p class="mb-0 small">
+        <strong>1.</strong> Create a ticket with your issue<br>
+        <strong>2.</strong> An admin or agent will review and start working on it<br>
+        <strong>3.</strong> Track progress through status updates<br>
+        <strong>4.</strong> Contact support if you need help
+      </p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

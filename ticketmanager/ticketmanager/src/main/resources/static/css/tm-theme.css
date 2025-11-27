@@ -1,0 +1,3405 @@
+:root{
+  --tm-bg: #f7f7f9;
+  --tm-surface: #ffffff;
+  --tm-border: #e9eaee;
+  --tm-text: #1f2430;
+  --tm-muted: #6b7280;
+
+  --tm-primary: #2563eb;   /* albastru curat */
+  --tm-success: #16a34a;   /* verde */
+  --tm-warning: #f59e0b;   /* galben */
+  --tm-danger:  #ef4444;   /* roșu */
+  --tm-cyan:    #06b6d4;   /* badge accent */
+
+  --tm-radius: 14px;
+  --tm-shadow: 0 6px 24px rgba(14,22,34,.06);
+}
+
+html, body { background: var(--tm-bg); color: var(--tm-text); }
+a { color: var(--tm-primary); }
+.container-narrow { max-width: 1280px; }
+
+.tm-card {
+  background: var(--tm-surface);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow);
+}
+
+.tm-toolbar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--tm-surface);
+  border-bottom: 1px solid var(--tm-border);
+  padding: 12px 16px; border-top-left-radius: var(--tm-radius);
+  border-top-right-radius: var(--tm-radius);
+}
+
+.tm-table { margin: 0; }
+.tm-table thead th {
+  font-weight: 600; color: var(--tm-muted); text-transform: uppercase; font-size: .78rem;
+  border-bottom: 1px solid var(--tm-border);
+}
+.tm-table tbody tr { transition: background .12s; }
+.tm-table tbody tr:hover { background: var(--card-border, #fafafb); }
+
+.badge { border-radius: 999px; font-weight: 600; letter-spacing: .02em; }
+.badge-status { background:#eef2ff; color:#3730a3; }
+
+/* Status badges cu culori distincte */
+.badge-status-open       { background:#e6f0ff; color:#0b57d0; border:1px solid #c7ddff; }
+.badge-status-inprogress { background:#fff2cc; color:#8a5800; border:1px solid #ffe08a; }
+.badge-status-resolved   { background:#e6f7f1; color:#0f8c59; border:1px solid #b3ecd6; }
+.badge-status-closed     { background:#edf1f5; color:#49566a; border:1px solid #d7dde5; }
+/* === PRIORITY BADGE-URI MODERNE  */
+.badge-priority-low { 
+  background: var(--warning) !important; 
+  color: white !important; 
+  border: 2px solid var(--warning) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-priority-medium { 
+  background: var(--accent) !important; 
+  color: white !important; 
+  border: 2px solid var(--accent) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-priority-high { 
+  background: var(--danger) !important; 
+  color: white !important; 
+  border: 2px solid var(--danger) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-priority-urgent { 
+  background: var(--danger) !important; 
+  color: white !important; 
+  border: 2px dashed var(--danger) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+  animation: pulse 2s infinite;
+}
+
+/* Hover effects pentru priority badge-uri */
+.badge-priority-low:hover,
+.badge-priority-medium:hover,
+.badge-priority-high:hover,
+.badge-priority-urgent:hover {
+  transform: scale(1.05) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Animatie pentru urgent */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* === SLA BADGE-URI MODERNE === */
+.badge-sla-on { 
+  background: var(--success) !important; 
+  color: white !important; 
+  border: 2px solid var(--success) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-sla-soon { 
+  background: var(--warning) !important; 
+  color: white !important; 
+  border: 2px solid var(--warning) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-sla-over { 
+  background: var(--danger) !important; 
+  color: white !important; 
+  border: 2px solid var(--danger) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+/* Hover effects pentru SLA badge-uri */
+.badge-sla-on:hover,
+.badge-sla-soon:hover,
+.badge-sla-over:hover {
+  transform: scale(1.05) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.tm-header {
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  margin: 24px 0 32px 0;
+  padding: 20px 24px;
+  background: var(--accent-light) !important;
+  border-radius: var(--radius) !important;
+  border: 2px solid var(--accent) !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-header .right { 
+  display: flex; 
+  gap: 16px; 
+  align-items: center; 
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.tm-actions .btn {
+  border-radius: 10px;
+  background: #08ca15;
+}
+
+.tm-meta {
+  display: flex; 
+  gap: 32px; 
+  color: var(--muted) !important; 
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.tm-section { 
+  padding: 24px 28px; 
+  border-top: 2px solid var(--card-border) !important;
+  background: var(--card) !important;
+  border-radius: 0 0 var(--radius) var(--radius) !important;
+}
+
+.tm-section-title { 
+  font-weight: 700; 
+  margin-bottom: 16px;
+  color: var(--fg) !important;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* === COMENTARII ȘI ATAȘAMENTE MODERNE === */
+.tm-comments { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 16px; 
+}
+
+.tm-bubble {
+  max-width: 70%;
+  padding: 16px 20px; 
+  border-radius: var(--radius) !important;
+  background: var(--card) !important; 
+  border: 2px solid var(--card-border) !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.tm-bubble:hover{
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.tm-bubble.me { 
+  margin-left: auto; 
+  background: var(--accent-light) !important; 
+  border-color: var(--accent) !important; 
+}
+
+.tm-bubble .meta { 
+  font-size: 0.75rem; 
+  color: var(--muted) !important; 
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.tm-attach-item {
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  padding: 16px 20px; 
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important; 
+  background: var(--card) !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.tm-attach-item:hover{
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-color: var(--accent) !important;
+}
+
+.tm-attach-item + .tm-attach-item { 
+  margin-top: 12px; 
+}
+
+/* === TOAST-URI MODERNE === */
+.toast-container { 
+  position: fixed; 
+  top: 24px; 
+  right: 24px; 
+  z-index: 1080; 
+}
+
+.toast{
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 16px 20px !important;
+  margin-bottom: 12px !important;
+  min-width: 300px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px);
+}
+
+.toast:hover{
+  transform: translateX(-4px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.toast.bg-success{
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast.bg-danger{
+  border-left: 4px solid var(--danger) !important;
+}
+
+.toast.bg-success{
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast.bg-danger{
+  border-left: 4px solid var(--danger) !important;
+}
+
+.toast.bg-success{
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast.bg-danger{
+  border-left: 4px solid var(--danger) !important;
+}
+
+.toast.bg-success{
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast.bg-danger{
+  border-left: 4px solid var(--danger) !important;
+}
+
+.toast.bg-success{
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast.bg-danger{
+  border-left: 4px solid var(--danger) !important;
+}
+
+/* — acțiuni și badge-uri vizibile mereu în tabele și pe detalii — */
+.table .badge, .tm-badge, .badge { opacity: 1 !important; filter: none !important; visibility: visible !important; }
+.tm-actions .btn, .table .btn { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+
+/* stiluri de badge-uri cu contrast bun - suprascriu tot */
+.badge, .tm-badge { 
+  font-weight: 600 !important; 
+  letter-spacing:.2px !important; 
+  padding:.35rem .55rem !important; 
+  border-radius:999px !important; 
+  display: inline-block !important;
+  opacity: 1 !important;
+}
+
+/* === STATUS BADGE-URI MODERNE ȘI CONSISTENTE === */
+/* Status badges cu design modern și consistent */
+.badge-status-open, .badge-status-OPEN, .tm-badge.badge-status-OPEN { 
+  background: var(--accent-light) !important; 
+  color: var(--accent) !important; 
+  border: 2px solid var(--accent) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-status-inprogress, .badge-status-IN_PROGRESS, .tm-badge.badge-status-IN_PROGRESS { 
+  background: var(--warning) !important; 
+  color: white !important; 
+  border: 2px solid var(--warning) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-status-resolved, .badge-status-RESOLVED, .tm-badge.badge-status-RESOLVED { 
+  background: var(--success) !important; 
+  color: white !important; 
+  border: 2px solid var(--success) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge-status-closed, .badge-status-CLOSED, .tm-badge.badge-status-CLOSED { 
+  background: var(--muted) !important; 
+  color: white !important; 
+  border: 2px solid var(--muted) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+/* Hover effects pentru badge-uri */
+.badge-status-open:hover, .badge-status-OPEN:hover, .tm-badge.badge-status-OPEN:hover,
+.badge-status-inprogress:hover, .badge-status-IN_PROGRESS:hover, .tm-badge.badge-status-IN_PROGRESS:hover,
+.badge-status-resolved:hover, .badge-status-RESOLVED:hover, .tm-badge.badge-status-RESOLVED:hover,
+.badge-status-closed:hover, .badge-status-CLOSED:hover, .tm-badge.badge-status-CLOSED:hover {
+  transform: scale(1.05) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Override complet pentru toate badge-urile de status din app.css */
+.table .tm-badge, .table .badge, .tm-badge, .badge {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+/* Override pentru butoane în tabele */
+.table .btn, .tm-actions .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+}
+
+/* ========== FORȚEAZĂ VIZIBILITATEA COMPLETĂ ========== */
+/* Override nuclear pentru toate badge-urile și butoanele din tabele */
+.table tbody tr .badge,
+.table tbody tr .tm-badge,
+.table tbody tr .btn,
+.table tbody tr .tm-actions .btn,
+.table .badge,
+.table .tm-badge,
+.table .btn,
+.tm-actions .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+  color: inherit !important;
+  background-color: inherit !important;
+}
+
+/* Forțează culorile badge-urilor de status */
+.table tbody tr .badge-status-open,
+.table tbody tr .badge-status-OPEN,
+.table .badge-status-open,
+.table .badge-status-OPEN {
+  background: #e6f0ff !important;
+  color: #0b57d0 !important;
+  border: 1px solid #c7ddff !important;
+}
+
+.table tbody tr .badge-status-inprogress,
+.table tbody tr .badge-status-IN_PROGRESS,
+.table .badge-status-inprogress,
+.table .badge-status-IN_PROGRESS {
+  background: #fff2cc !important;
+  color: #8a5800 !important;
+  border: 1px solid #ffe08a !important;
+}
+
+.table tbody tr .badge-status-resolved,
+.table tbody tr .badge-status-RESOLVED,
+.table .badge-status-resolved,
+.table .badge-status-RESOLVED {
+  background: #e6f7f1 !important;
+  color: #0f8c59 !important;
+  border: 1px solid #b3ecd6 !important;
+}
+
+.table tbody tr .badge-status-closed,
+.table tbody tr .badge-status-CLOSED,
+.table .badge-status-closed,
+.table .badge-status-CLOSED {
+  background: #edf1f5 !important;
+  color: #49566a !important;
+  border: 1px solid #d7dde5 !important;
+}
+
+/* ========== OVERRIDE NUCLEAR - ULTIMUL CUVÂNT ========== */
+/* Anulează orice regulă care ascunde badge-urile și butoanele */
+.table tbody tr .badge,
+.table tbody tr .tm-badge,
+.table tbody tr .btn,
+.table tbody tr .tm-actions .btn,
+.table tbody tr .tm-actions,
+.table .badge,
+.table .tm-badge,
+.table .btn,
+.tm-actions .btn,
+.tm-actions {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Forțează afișarea pe hover și fără hover */
+.table tbody tr:hover .badge,
+.table tbody tr:hover .tm-badge,
+.table tbody tr:hover .btn,
+.table tbody tr:hover .tm-actions .btn,
+.table tbody tr:not(:hover) .badge,
+.table tbody tr:not(:hover) .tm-badge,
+.table tbody tr:not(:hover) .btn,
+.table tbody tr:not(:hover) .tm-actions .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+}
+
+/* ========== OVERRIDE FINAL PENTRU BADGE-URI INVIZIBILE ========== */
+/* Forțează toate badge-urile să aibă culorile corecte, indiferent de alte reguli */
+span[class*="badge-status-"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+span[class*="badge-status-open"],
+span[class*="badge-status-OPEN"] {
+  background: #e6f0ff !important;
+  color: #0b57d0 !important;
+  border: 1px solid #c7ddff !important;
+}
+
+span[class*="badge-status-inprogress"],
+span[class*="badge-status-IN_PROGRESS"] {
+  background: #fff2cc !important;
+  color: #8a5800 !important;
+  border: 1px solid #ffe08a !important;
+}
+
+span[class*="badge-status-resolved"],
+span[class*="badge-status-RESOLVED"] {
+  background: #e6f7f1 !important;
+  color: #0f8c59 !important;
+  border: 1px solid #b3ecd6 !important;
+}
+
+span[class*="badge-status-closed"],
+span[class*="badge-status-CLOSED"] {
+  background: #edf1f5 !important;
+  color: #49566a !important;
+  border: 1px solid #d7dde5 !important;
+}
+
+/* Override pentru butoane invizibile */
+.table .btn,
+.tm-actions .btn,
+button[class*="btn-outline-"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+}
+
+/* ========== SUPRASCRIU COMPLET BADGE-URILE DIN APP.CSS ========== */
+/* Anulează variabilele CSS slabe din app.css și forțează culori puternice */
+.tm-badge.badge-status-OPEN,
+.badge-status-OPEN,
+.badge.badge-status-open,
+.badge-status-open {
+  background: #e6f0ff !important;
+  color: #0b57d0 !important;
+  border: 1px solid #c7ddff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-status-IN_PROGRESS,
+.badge-status-IN_PROGRESS,
+.badge.badge-status-inprogress,
+.badge-status-inprogress {
+  background: #fff2cc !important;
+  color: #8a5800 !important;
+  border: 1px solid #ffe08a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-status-RESOLVED,
+.badge-status-RESOLVED,
+.badge.badge-status-resolved,
+.badge-status-resolved {
+  background: #e6f7f1 !important;
+  color: #0f8c59 !important;
+  border: 1px solid #b3ecd6 !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-status-CLOSED,
+.badge-status-CLOSED,
+.badge.badge-status-closed,
+.badge-status-closed {
+  background: #edf1f5 !important;
+  color: #49566a !important;
+  border: 1px solid #d7dde5 !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+/* ========== BADGE-URI PRIORITATE VIZIBILE ========== */
+.tm-badge.badge-prio-LOW,
+.badge-prio-LOW {
+  background: #fff6dd !important;
+  color: #7a6300 !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-prio-MEDIUM,
+.badge-prio-MEDIUM {
+  background: #eaf2ff !important;
+  color: #1b4eb9 !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-prio-HIGH,
+.badge-prio-HIGH {
+  background: #ffe6e3 !important;
+  color: #b11d1d !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+.tm-badge.badge-prio-URGENT,
+.badge-prio-URGENT {
+  background: #ffe0f2 !important;
+  color: #8a136a !important;
+  font-weight: 600 !important;
+  padding: .35rem .55rem !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+}
+
+/* ========== OVERRIDE NUCLEAR FINAL ========== */
+/* Anulează orice regulă care ar putea ascunde badge-urile */
+*[class*="badge-status-"],
+*[class*="badge-prio-"],
+.tm-badge,
+.badge {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  pointer-events: auto !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Forțează culorile specifice pentru fiecare tip de badge */
+*[class*="badge-status-open"],
+*[class*="badge-status-OPEN"] {
+  background: #e6f0ff !important;
+  color: #0b57d0 !important;
+  border: 1px solid #c7ddff !important;
+}
+
+*[class*="badge-status-inprogress"],
+*[class*="badge-status-IN_PROGRESS"] {
+  background: #fff2cc !important;
+  color: #8a5800 !important;
+  border: 1px solid #ffe08a !important;
+}
+
+*[class*="badge-status-resolved"],
+*[class*="badge-status-RESOLVED"] {
+  background: #e6f7f1 !important;
+  color: #0f8c59 !important;
+  border: 1px solid #b3ecd6 !important;
+}
+
+*[class*="badge-status-closed"],
+*[class*="badge-status-CLOSED"] {
+  background: #edf1f5 !important;
+  color: #49566a !important;
+  border: 1px solid #d7dde5 !important;
+}
+
+/* ========== OVERRIDE FINAL - FORȚEAZĂ VIZIBILITATEA ========== */
+/* Anulează orice regulă care ascunde badge-urile și butoanele */
+.table tbody tr .badge,
+.table tbody tr .tm-badge,
+.table tbody tr .btn,
+.table tbody tr .tm-actions .btn,
+.table .badge,
+.table .tm-badge,
+.table .btn,
+.tm-actions .btn,
+.tm-actions,
+.panel .btn,
+.card .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  pointer-events: auto !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ========== STILURI SIMPLE ȘI DIRECTE ========== */
+/* Forțează stilurile fără variabile CSS complicate */
+.table td .badge,
+.table td .tm-badge,
+td .badge,
+td .tm-badge,
+span.badge,
+span.tm-badge {
+  background: #007bff !important;
+  color: #fff !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+/* Culori specifice pentru status - simple și clare */
+.badge[class*="status-open"],
+.tm-badge[class*="status-OPEN"] {
+  background: #007bff !important;
+  color: #fff !important;
+}
+
+.badge[class*="status-inprogress"],
+.badge[class*="status-IN_PROGRESS"],
+.tm-badge[class*="status-IN_PROGRESS"] {
+  background: #ffc107 !important;
+  color: #000 !important;
+}
+
+.badge[class*="status-resolved"],
+.badge[class*="status-RESOLVED"],
+.tm-badge[class*="status-RESOLVED"] {
+  background: #28a745 !important;
+  color: #fff !important;
+}
+
+.badge[class*="status-closed"],
+.badge[class*="status-CLOSED"],
+.tm-badge[class*="status-CLOSED"] {
+  background: #6c757d !important;
+  color: #fff !important;
+}
+
+/* Forțează culorile pentru butoanele outline */
+.btn-outline-primary {
+  color: #0d6efd !important;
+  border-color: #0d6efd !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-success {
+  color: #198754 !important;
+  border-color: #198754 !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-secondary {
+  color: #6c757d !important;
+  border-color: #6c757d !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-warning {
+  color: #ffc107 !important;
+  border-color: #ffc107 !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-info {
+  color: #0dcaf0 !important;
+  border-color: #0dcaf0 !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-danger {
+  color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  background-color: transparent !important;
+}
+
+/* Forțează hover states pentru butoane */
+.btn-outline-primary:hover {
+  color: #fff !important;
+  background-color: #0d6efd !important;
+  border-color: #0d6efd !important;
+}
+
+.btn-outline-success:hover {
+  color: #fff !important;
+  background-color: #198754 !important;
+  border-color: #198754 !important;
+}
+
+.btn-outline-secondary:hover {
+  color: #fff !important;
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+}
+
+.btn-outline-warning:hover {
+  color: #000 !important;
+  background-color: #ffc107 !important;
+  border-color: #ffc107 !important;
+}
+
+.btn-outline-info:hover {
+  color: #000 !important;
+  background-color: #0dcaf0 !important;
+  border-color: #0dcaf0 !important;
+}
+
+.btn-outline-danger:hover {
+  color: #fff !important;
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+/* ========== STILURI SIMPLE PENTRU BUTOANE ========== */
+/* Forțează stilurile simple pentru toate butoanele */
+.table .btn,
+.tm-actions .btn,
+.panel .btn,
+.card .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  padding: 4px 12px !important;
+  margin: 2px !important;
+  border: 1px solid !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+/* Forțează culorile simple pentru butoane */
+.btn-outline-primary,
+.btn.btn-outline-primary {
+  background: #fff !important;
+  color: #007bff !important;
+  border-color: #007bff !important;
+}
+
+.btn-outline-success,
+.btn.btn-outline-success {
+  background: #fff !important;
+  color: #28a745 !important;
+  border-color: #28a745 !important;
+}
+
+.btn-outline-secondary,
+.btn.btn-outline-secondary {
+  background: #fff !important;
+  color: #6c757d !important;
+  border-color: #6c757d !important;
+}
+
+.btn-outline-warning,
+.btn.btn-outline-warning {
+  background: #fff !important;
+  color: #ffc107 !important;
+  border-color: #ffc107 !important;
+}
+
+.btn-outline-info,
+.btn.btn-outline-info {
+  background: #fff !important;
+  color: #17a2b8 !important;
+  border-color: #17a2b8 !important;
+}
+
+.btn-outline-danger,
+.btn.btn-outline-danger {
+  background: #fff !important;
+  color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+/* ========== SISTEM SIMPLU ȘI STABIL ========== */
+/* Variabile CSS pentru light & dark mode */
+:root {
+  /* Light mode */
+  --bg: #f7f8fb;
+  --surface: #fff;
+  --text: #111827;
+  --badge-open-bg: #e6f0ff;
+  --badge-open-fg: #0b57d0;
+  --badge-open-bd: #c7ddff;
+  --badge-ip-bg: #fff2cc;
+  --badge-ip-fg: #8a5800;
+  --badge-ip-bd: #ffe08a;
+  --badge-res-bg: #e6f7f1;
+  --badge-res-fg: #0f8c59;
+  --badge-res-bd: #b3ecd6;
+  --badge-cl-bg: #edf1f5;
+  --badge-cl-fg: #49566a;
+  --badge-cl-bd: #d7dde5;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #0b1220;
+    --text: #e5e7eb;
+    --badge-open-bg: #0b2a66;
+    --badge-open-fg: #9cc1ff;
+    --badge-open-bd: #123a84;
+    --badge-ip-bg: #4a3b00;
+    --badge-ip-fg: #fce58a;
+    --badge-ip-bd: #735e00;
+    --badge-res-bg: #063a2a;
+    --badge-res-fg: #8fe3c0;
+    --badge-res-bd: #0a5a43;
+    --badge-cl-bg: #1f2937;
+    --badge-cl-fg: #cbd5e1;
+    --badge-cl-bd: #334155;
+  }
+}
+
+/* Stiluri de bază pentru badge-uri */
+.badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: .35rem .55rem;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* STATUS BADGES - culori clare și stabile */
+.badge-status-OPEN {
+  background: var(--badge-open-bg) !important;
+  color: var(--badge-open-fg) !important;
+  border-color: var(--badge-open-bd) !important;
+}
+
+.badge-status-IN_PROGRESS {
+  background: var(--badge-ip-bg) !important;
+  color: var(--badge-ip-fg) !important;
+  border-color: var(--badge-ip-bd) !important;
+}
+
+.badge-status-RESOLVED {
+  background: var(--badge-res-bg) !important;
+  color: var(--badge-res-fg) !important;
+  border-color: var(--badge-res-bd) !important;
+}
+
+.badge-status-CLOSED {
+  background: var(--badge-cl-bg) !important;
+  color: var(--badge-cl-fg) !important;
+  border-color: var(--badge-cl-bd) !important;
+}
+
+/* PRIORITY BADGES - fixe, contrast bun */
+.badge-prio-LOW {
+  background: #fff6dd !important;
+  color: #7a6300 !important;
+}
+
+.badge-prio-MEDIUM {
+  background: #eaf2ff !important;
+  color: #1b4eb9 !important;
+}
+
+.badge-prio-HIGH {
+  background: #ffe6e3 !important;
+  color: #b11d1d !important;
+}
+
+.badge-prio-URGENT {
+  background: #ffe0f2 !important;
+  color: #8a136a !important;
+  border: 1px dashed currentColor !important;
+}
+
+/* BUTOANE din coloana Actions: vizibile mereu */
+.tm-actions .btn,
+.table .btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* ========== OUTLINE BUTTONS VIZIBILE MEREU ========== */
+/* OUTLINE buttons vizibile mereu */
+.btn-outline-primary{ 
+  color:#2563eb !important; 
+  border-color:#2563eb !important; 
+  background:transparent !important; 
+}
+.btn-outline-primary:hover{ 
+  background:#2563eb !important; 
+  color:#fff !important; 
+}
+
+.btn-outline-secondary{ 
+  color:#334155 !important; 
+  border-color:#334155 !important; 
+  background:transparent !important; 
+}
+.btn-outline-secondary:hover{ 
+  background:#334155 !important; 
+  color:#fff !important; 
+}
+
+.btn-outline-success{ 
+  color:#16a34a !important; 
+  border-color:#16a34a !important; 
+  background:transparent !important; 
+}
+.btn-outline-success:hover{ 
+  background:#16a34a !important; 
+  color:#fff !important; 
+}
+
+.btn-outline-warning{ 
+  color:#b45309 !important; 
+  border-color:#b45309 !important; 
+  background:transparent !important; 
+}
+.btn-outline-warning:hover{ 
+  background:#b45309 !important; 
+  color:#fff !important; 
+}
+
+.btn-outline-info{ 
+  color:#0ea5e9 !important; 
+  border-color:#0ea5e9 !important; 
+  background:transparent !important; 
+}
+.btn-outline-info:hover{ 
+  background:#0ea5e9 !important; 
+  color:#fff !important; 
+}
+
+.btn-outline-danger{ 
+  color:#dc2626 !important; 
+  border-color:#dc2626 !important; 
+  background:transparent !important; 
+}
+.btn-outline-danger:hover{ 
+  background:#dc2626 !important; 
+  color:#fff !important; 
+}
+
+/* în coloana de acțiuni să fie vizibile mereu */
+.tm-actions .btn{ 
+  opacity:1 !important; 
+  visibility:visible !important; 
+  pointer-events:auto !important; 
+}
+
+/* ========== BADGE-URI STATUS & PRIORITY - VIZIBILE MEREU ========== */
+/* Badge-uri status – vizibile (light & dark) */
+.badge.tm-badge{
+  font-weight:600; 
+  letter-spacing:.02em; 
+  border-radius:999px;
+  padding:.35rem .6rem; 
+  border:1px solid transparent;
+}
+.badge-status-OPEN        { background: var(--st-open-bg);   color: var(--st-open-fg); }
+.badge-status-IN_PROGRESS { background: var(--st-inprog-bg); color: var(--st-inprog-fg); }
+.badge-status-RESOLVED    { background: var(--st-res-bg);    color: var(--st-res-fg); }
+.badge-status-CLOSED      { background: var(--st-closed-bg); color: var(--st-closed-fg); }
+
+/* Badge-uri priority (ai deja variabile, doar întărim) */
+.badge-prio-LOW    { background: var(--pr-low-bg);    color: var(--pr-low-fg); }
+.badge-prio-MEDIUM { background: var(--pr-med-bg);    color: var(--pr-med-fg); }
+.badge-prio-HIGH   { background: var(--pr-high-bg);   color: var(--pr-high-fg); }
+.badge-prio-URGENT { background: var(--pr-urgent-bg); color: var(--pr-urgent-fg); }
+
+/* ========== ACTIONS: LĂȚIME ȘI ALINIERE CONSISTENTĂ ========== */
+.col-actions{ width: 360px; }             /* ajustează dacă vrei */
+.tm-actions .btn{ margin-left:.35rem; }   /* spațiere între butoane */
+.table .tm-actions{ white-space: nowrap; }
+
+/* ========== BUTOANE COLORATE PERMANENT (MAPATE LA TIMELINE) ========== */
+/* OPEN -> IN_PROGRESS */
+.tm-btn-start{
+  background:#f59e0b !important;      /* amber (ca tile-ul IN_PROGRESS) */
+  border-color:#b45309 !important; color:#fff !important;
+}
+.tm-btn-start:hover{ background:#d97706 !important; }
+
+/* IN_PROGRESS -> RESOLVED */
+.tm-btn-resolve{
+  background:#3b82f6 !important;      /* blue (ca tile-ul RESOLVED) */
+  border-color:#2563eb !important; color:#fff !important;
+}
+.tm-btn-resolve:hover{ background:#2563eb !important; }
+
+/* RESOLVED -> CLOSED */
+.tm-btn-close{
+  background:#475569 !important;       /* slate/grey (ca tile-ul CLOSED) */
+  border-color:#334155 !important; color:#fff !important;
+}
+.tm-btn-close:hover{ background:#334155 !important; }
+
+/* REOPEN (accent roz/cranberry – ca în timeline) */
+.tm-btn-reopen{
+  background:#be185d !important;       /* rose-700 */
+  border-color:#9d174d !important; color:#fff !important;
+}
+.tm-btn-reopen:hover{ background:#9d174d !important; }
+
+/* Add-ons pentru restul butoanelor */
+.tm-btn-edit{ background:#0891b2 !important; border-color:#0e7490 !important; color:#fff !important; }
+.tm-btn-edit:hover{ background:#0e7490 !important; }
+.tm-btn-delete{ background:#ef4444 !important; border-color:#dc2626 !important; color:#fff !important; }
+.tm-btn-delete:hover{ background:#dc2626 !important; }
+
+/* În cazul în care alt CSS ascundea butoanele la hover */
+.tm-actions .btn{ opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+
+/* ========== STATUS BADGES - VIZIBILE MEREU (STANDARD PALETTE) ========== */
+/* Status badges (ai deja variabilele, doar întărim maparea) */
+.badge.tm-badge{
+  font-weight:600;
+  border-radius:999px;
+  padding:.35rem .6rem;
+  border:1px solid transparent;
+}
+.badge-status-OPEN{
+  background:#e7f2ff !important;
+  color:#0b57d0 !important;
+  border-color:#c7ddff !important;
+}
+.badge-status-IN_PROGRESS{
+  background:#fff2cc !important;
+  color:#8a5800 !important;
+  border-color:#ffe08a !important;
+}
+.badge-status-RESOLVED{
+  background:#e6f7f1 !important;
+  color:#0f8c59 !important;
+  border-color:#b3ecd6 !important;
+}
+.badge-status-CLOSED{
+  background:#edf1f5 !important;
+  color:#475569 !important;
+  border-color:#d7dde5 !important;
+}
+
+/* ========== ACTIONS: O SINGURĂ LINIE, ALINIAT DREAPTA ========== */
+.col-actions{width: 520px;}                         /* spațiu suficient pt. 5–6 butoane */
+.tm-actions-cell{white-space:nowrap;}
+.tm-actions{
+  display:flex; 
+  gap:.5rem; 
+  justify-content:flex-end; 
+  align-items:center;
+  flex-wrap:nowrap;  /* nu mai „cade" pe rândul 2 */
+}
+.tm-actions form{display:inline;}                   /* formularul nu rupe linia */
+
+/* eliminăm min-width-ul mare care forța wrap (dacă era definit mai sus) */
+.tm-actions .btn{min-width:auto !important;}
+
+/* === BUTOANE DE ACȚIUNE MODERNE ȘI CONSISTENTE === */
+/* Start = galben/amber modern */
+.tm-btn-start{
+  background: var(--warning) !important; 
+  border: 2px solid var(--warning) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-start:hover{
+  background: var(--warning) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Resolve = verde modern */
+.tm-btn-resolve{
+  background: var(--success) !important; 
+  border: 2px solid var(--success) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.75rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-resolve:hover{
+  background: var(--success) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Close = gri modern */
+.tm-btn-close{
+  background: var(--muted) !important; 
+  border: 2px solid var(--muted) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-close:hover{
+  background: var(--muted) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Reopen = albastru modern */
+.tm-btn-reopen{
+  background: var(--accent) !important; 
+  border: 2px solid var(--accent) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-reopen:hover{
+  background: var(--accent) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Edit = gri neutru modern */
+.tm-btn-edit{
+  background: var(--muted) !important; 
+  border: 2px solid var(--muted) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-edit:hover{
+  background: var(--muted) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Delete = roșu modern */
+.tm-btn-delete{
+  background: var(--danger) !important; 
+  border: 2px solid var(--accent) !important; 
+  color: white !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow) !important;
+}
+.tm-btn-delete:hover{
+  background: var(--danger) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === ACTIONS: O SINGURĂ LINIE, ALINIAT DREAPTA, ROBUST === */
+/* Actions: o singură linie, aliniat dreapta, robust */
+th.col-actions{ width:560px !important; }
+
+td.tm-actions{
+  display:grid !important;
+  grid-auto-flow:column !important;     /* copii pe un singur rând */
+  justify-content:end !important;
+  align-items:center !important;
+  gap:.5rem !important;
+  white-space:nowrap !important;
+}
+
+td.tm-actions form{ margin:0 !important; }          /* nu mai împinge nimic */
+td.tm-actions .btn{
+  min-width:auto !important;
+  padding:.35rem .75rem !important;
+}
+
+/* === DESIGN PREMIUM PENTRU AMBELE TEME === */
+:root{
+  /* LIGHT MODE - Premium și elegant */
+  --bg: #fafbfc;                    /* Fundal principal - albastru foarte deschis cu nuanță */
+  --fg: #0f172a;                    /* Text principal - albastru închis */
+  --card: #ffffff;                  /* Carduri - alb pur */
+  --card-border: #e2e8f0;           /* Borduri - gri deschis */
+  --muted: #64748b;                 /* Text secundar - gri mediu */
+  --accent: #2563eb;                /* Accent principal - albastru premium */
+  --accent-light: #dbeafe;          /* Accent deschis - albastru foarte deschis */
+  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); /* Gradient premium */
+  --success: #059669;               /* Succes - verde premium */
+  --warning: #d97706;               /* Avertisment - galben premium */
+  --danger: #dc2626;                /* Eroare - roșu premium */
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --radius: 16px;                   /* Border radius consistent */
+  --radius-sm: 12px;                /* Border radius mic */
+  --radius-lg: 24px;                /* Border radius mare */
+  --radius-xl: 32px;                /* Border radius extra mare */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Tranziție premium */
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); /* Tranziție rapidă */
+}
+
+html.dark{
+  /* DARK MODE - Premium și sofisticat */
+  --bg: #0a0f1a;                    /* Fundal principal - negru cu nuanță albastră */
+  --fg: #f8fafc;                    /* Text principal - alb-gri foarte deschis */
+  --card: #1a1f2e;                  /* Carduri - negru cu nuanță albastră */
+  --card-border: #2d3748;            /* Borduri - gri închis cu nuanță */
+  --muted: #a0aec0;                 /* Text secundar - gri deschis */
+  --accent: #63b3ed;                /* Accent principal - albastru deschis premium */
+  --accent-light: #2b6cb0;          /* Accent deschis - albastru închis premium */
+  --accent-gradient: linear-gradient(135deg, #63b3ed 0%, #3182ce 100%); /* Gradient premium */
+  --success: #48bb78;                /* Succes - verde deschis premium */
+  --warning: #ed8936;               /* Avertisment - galben deschis premium */
+  --danger: #f56565;                 /* Eroare - roșu deschis premium */
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --radius: 16px;                   /* Border radius consistent */
+  --radius-sm: 12px;                /* Border radius mic */
+  --radius-lg: 24px;                /* Border radius mare */
+  --radius-xl: 32px;                /* Border radius extra mare */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Tranziție premium */
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); /* Tranziție rapidă */
+  color-scheme: dark;
+}
+
+/* === STILURI MODERNE ȘI CONSISTENTE === */
+html, body{ 
+  background: var(--bg) !important; 
+  color: var(--fg) !important; 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Navbar modern cu umbră și tranziții */
+.navbar{ 
+  background: var(--card) !important; 
+  border-bottom: 1px solid var(--card-border) !important;
+  box-shadow: var(--shadow) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.navbar a{ 
+  color: var(--fg) !important; 
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+
+.navbar a:hover{ 
+  color: var(--accent) !important; 
+}
+
+/* Zona principală cu ticketele - design modern */
+.tm-card, .card, .container, main{ 
+  background: var(--card) !important; 
+  color: var(--fg) !important; 
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.3s ease;
+}
+
+/* Formulare și controale - design modern */
+.form-control, .form-select, select, input, textarea{
+  background: var(--card) !important; 
+  color: var(--fg) !important; 
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow) !important;
+}
+
+.form-control:focus, .form-select:focus, select:focus, input:focus, textarea:focus{
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-light) !important;
+  outline: none !important;
+}
+
+/* Tabele - design modern cu hover effects */
+.table, .table thead th, .table tbody tr{
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border-color: var(--card-border) !important;
+}
+
+.table thead th{
+  background: var(--accent-light) !important;
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+  padding: 1rem !important;
+  border-bottom: 2px solid var(--card-border) !important;
+}
+
+.table tbody tr{
+  transition: all 0.2s ease;
+  border-bottom: 1px solid var(--card-border) !important;
+}
+
+.table tbody tr:hover{
+  background: var(--accent-light) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* === BUTOANE MODERNE ȘI BADGE-URI === */
+/* Butonul toggle să fie mereu clicabil */
+[data-theme-toggle]{ 
+  cursor: pointer; 
+  pointer-events: auto; 
+  background: var(--accent-light) !important;
+  border: 2px solid var(--accent) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem !important;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow) !important;
+}
+
+[data-theme-toggle]:hover{
+  background: var(--accent) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Butoane moderne cu tranziții */
+.btn{
+  border-radius: var(--radius-sm) !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease !important;
+  border: 2px solid transparent !important;
+  box-shadow: var(--shadow) !important;
+  text-transform: none !important;
+  letter-spacing: 0.025em !important;
+}
+
+.btn:hover{
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.btn:active{
+  transform: translateY(0) !important;
+}
+
+/* Butoane primare moderne */
+.btn-primary{
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: var(--accent) !important;
+}
+
+.btn-primary:hover{
+  background: var(--accent-light) !important;
+  border-color: var(--accent-light) !important;
+}
+
+/* Butoane outline moderne */
+.btn-outline-secondary{
+  background: transparent !important;
+  color: var(--fg) !important;
+  border-color: var(--card-border) !important;
+}
+
+.btn-outline-secondary:hover{
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Badge-uri moderne cu design consistent */
+.badge{
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border: 2px solid transparent !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease;
+}
+
+.badge:hover{
+  transform: scale(1.05) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === STILURI PREMIUM PENTRU TOATE PAGINILE === */
+/* Login, Register, Forgot Password, etc. */
+.auth-container,
+.login-container,
+.register-container,
+.forgot-password-container,
+.reset-password-container {
+  background: var(--bg) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2rem !important;
+}
+
+.auth-card,
+.login-card,
+.register-card,
+.forgot-password-card,
+.reset-password-card {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  padding: 3rem !important;
+  width: 100% !important;
+  max-width: 450px !important;
+  backdrop-filter: blur(20px) !important;
+  transition: var(--transition) !important;
+}
+
+.auth-card:hover,
+.login-card:hover,
+.register-card:hover,
+.forgot-password-card:hover,
+.reset-password-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  border-color: var(--accent) !important;
+}
+
+.auth-header,
+.login-header,
+.register-header,
+.forgot-password-header,
+.reset-password-header {
+  text-align: center !important;
+  margin-bottom: 2rem !important;
+}
+
+.auth-title,
+.login-title,
+.register-title,
+.forgot-password-title,
+.reset-password-title {
+  color: var(--fg) !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.5rem !important;
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.auth-subtitle,
+.login-subtitle,
+.register-subtitle,
+.forgot-password-subtitle,
+.reset-password-subtitle {
+  color: var(--muted) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+/* Formulare de autentificare premium */
+.auth-form,
+.login-form,
+.register-form,
+.forgot-password-form,
+.reset-password-form {
+  margin-top: 2rem !important;
+}
+
+.auth-form .form-group,
+.login-form .form-group,
+.register-form .form-group,
+.forgot-password-form .form-group,
+.reset-password-form .form-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.auth-form .form-label,
+.login-form .form-label,
+.register-form .form-label,
+.forgot-password-form .form-label,
+.reset-password-form .form-label {
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.95rem !important;
+}
+
+.auth-form .form-control,
+.login-form .form-control,
+.register-form .form-control,
+.forgot-password-form .form-control,
+.reset-password-form .form-control {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 1.25rem !important;
+  font-size: 1rem !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.auth-form .form-control:focus,
+.login-form .form-control:focus,
+.register-form .form-control:focus,
+.forgot-password-form .form-control:focus,
+.reset-password-form .form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Butoane de autentificare premium */
+.auth-btn,
+.login-btn,
+.register-btn,
+.forgot-password-btn,
+.reset-password-btn {
+  background: var(--accent-gradient) !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: white !important;
+  width: 100% !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-lg) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.auth-btn:hover,
+.login-btn:hover,
+.register-btn:hover,
+.forgot-password-btn:hover,
+.reset-password-btn:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  filter: brightness(1.1) !important;
+}
+
+.auth-btn:active,
+.login-btn:active,
+.register-btn:active,
+.forgot-password-btn:active,
+.reset-password-btn:active {
+  transform: translateY(-2px) !important;
+}
+
+/* Link-uri de autentificare premium */
+.auth-links,
+.login-links,
+.register-links {
+  text-align: center !important;
+  margin-top: 2rem !important;
+}
+
+.auth-link,
+.login-link,
+.register-link {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.auth-link:hover,
+.login-link:hover,
+.register-link:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* === STILURI PREMIUM PENTRU TOATE PAGINILE === */
+/* Login, Register, Forgot Password, etc. */
+.auth-container,
+.login-container,
+.register-container,
+.forgot-password-container,
+.reset-password-container {
+  background: var(--bg) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2rem !important;
+}
+
+.auth-card,
+.login-card,
+.register-card,
+.forgot-password-card,
+.reset-password-card {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  padding: 3rem !important;
+  width: 100% !important;
+  max-width: 450px !important;
+  backdrop-filter: blur(20px) !important;
+  transition: var(--transition) !important;
+}
+
+.auth-card:hover,
+.login-card:hover,
+.register-card:hover,
+.forgot-password-card:hover,
+.reset-password-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  border-color: var(--accent) !important;
+}
+
+.auth-header,
+.login-header,
+.register-header,
+.forgot-password-header,
+.reset-password-header {
+  text-align: center !important;
+  margin-bottom: 2rem !important;
+}
+
+.auth-title,
+.login-title,
+.register-title,
+.forgot-password-title,
+.reset-password-title {
+  color: var(--fg) !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.5rem !important;
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.auth-subtitle,
+.login-subtitle,
+.register-subtitle,
+.forgot-password-subtitle,
+.reset-password-subtitle {
+  color: var(--muted) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+/* Formulare de autentificare premium */
+.auth-form,
+.login-form,
+.register-form,
+.forgot-password-form,
+.reset-password-form {
+  margin-top: 2rem !important;
+}
+
+.auth-form .form-group,
+.login-form .form-group,
+.register-form .form-group,
+.forgot-password-form .form-group,
+.reset-password-form .form-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.auth-form .form-label,
+.login-form .form-label,
+.register-form .form-label,
+.forgot-password-form .form-label,
+.reset-password-form .form-label {
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.95rem !important;
+}
+
+.auth-form .form-control,
+.login-form .form-control,
+.register-form .form-control,
+.forgot-password-form .form-control,
+.reset-password-form .form-control {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 1.25rem !important;
+  font-size: 1rem !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.auth-form .form-control:focus,
+.login-form .form-control:focus,
+.register-form .form-control:focus,
+.forgot-password-form .form-control:focus,
+.reset-password-form .form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Butoane de autentificare premium */
+.auth-btn,
+.login-btn,
+.register-btn,
+.forgot-password-btn,
+.reset-password-btn {
+  background: var(--accent-gradient) !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: white !important;
+  width: 100% !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-lg) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.auth-btn:hover,
+.login-btn:hover,
+.register-btn:hover,
+.forgot-password-btn:hover,
+.reset-password-btn:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  filter: brightness(1.1) !important;
+}
+
+.auth-btn:active,
+.login-btn:active,
+.register-btn:active,
+.forgot-password-btn:active,
+.reset-password-btn:active {
+  transform: translateY(-2px) !important;
+}
+
+/* Link-uri de autentificare premium */
+.auth-links,
+.login-links,
+.register-links {
+  text-align: center !important;
+  margin-top: 2rem !important;
+}
+
+.auth-link,
+.login-link,
+.register-link {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.auth-link:hover,
+.login-link:hover,
+.register-link:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* === OVERRIDE NUCLEAR PENTRU DARK MODE === */
+/* Forțează toate elementele să folosească variabilele pentru dark mode */
+html.dark .tm-card,
+html.dark .card,
+html.dark .container,
+html.dark main,
+html.dark .panel,
+html.dark .table,
+html.dark .table thead th,
+html.dark .table tbody tr,
+html.dark .table tbody tr:nth-child(odd),
+html.dark .table tbody tr:hover,
+html.dark .tm-table tbody tr,
+html.dark .tm-table tbody tr:hover,
+html.dark .tm-toolbar,
+html.dark .tm-section,
+html.dark .tm-bubble,
+html.dark .tm-attach-item,
+html.dark .navbar,
+html.dark .navbar-collapse {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border-color: var(--card-border) !important;
+}
+
+/* Formulare și controale în dark mode */
+html.dark .form-control,
+html.dark .form-select,
+html.dark select,
+html.dark input,
+html.dark textarea,
+html.dark .tm-filters .form-control,
+html.dark .tm-filters .form-select,
+html.dark #savedViewsDropdown,
+html.dark #saveViewName {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border-color: var(--card-border) !important;
+}
+
+/* === STILURI PREMIUM GLOBALE PENTRU TOATE PAGINILE === */
+
+/* Efecte premium pentru toate cardurile și containerele */
+.card, .tm-card, .panel, .auth-container, .login-container {
+  backdrop-filter: blur(20px) !important;
+  transition: var(--transition) !important;
+}
+
+.card:hover, .tm-card:hover, .panel:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+/* Stiluri premium pentru toate butoanele */
+.btn, button {
+  transition: var(--transition) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.025em !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.btn:not(.tm-btn-start):not(.tm-btn-resolve):not(.tm-btn-close):not(.tm-btn-reopen):not(.tm-btn-edit):not(.tm-btn-delete):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Stiluri premium pentru toate input-urile */
+input, select, textarea, .form-control, .form-select {
+  transition: var(--transition) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow) !important;
+  font-size: 0.95rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+input:focus, select:focus, textarea:focus, .form-control:focus, .form-select:focus {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU LOGIN/REGISTER/FORGOT PASSWORD === */
+/* Aplică pe toate paginile de autentificare */
+body:has(.login-form), 
+body:has(.register-form), 
+body:has(.forgot-password-form), 
+body:has(.reset-password-form) {
+  background: linear-gradient(135deg, var(--bg) 0%, var(--accent-light) 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Container pentru paginile de autentificare */
+.row.justify-content-center {
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2rem !important;
+}
+
+/* Card pentru paginile de autentificare */
+.row.justify-content-center .card {
+  background: var(--card) !important;
+  border: none !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  backdrop-filter: blur(20px) !important;
+  padding: 3rem !important;
+  transition: var(--transition) !important;
+}
+
+.row.justify-content-center .card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+}
+
+/* Titluri pentru paginile de autentificare */
+.row.justify-content-center h1,
+.row.justify-content-center h2,
+.row.justify-content-center h3,
+.row.justify-content-center h4,
+.row.justify-content-center h5 {
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Paragrafele pentru paginile de autentificare */
+.row.justify-content-center p {
+  color: var(--muted) !important;
+  text-align: center !important;
+  margin-bottom: 2rem !important;
+  font-weight: 500 !important;
+}
+
+/* Butoanele pentru paginile de autentificare */
+.row.justify-content-center .btn-primary,
+.row.justify-content-center button[type="submit"] {
+  background: var(--accent-gradient) !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: white !important;
+  width: 100% !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-lg) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.row.justify-content-center .btn-primary:hover,
+.row.justify-content-center button[type="submit"]:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  filter: brightness(1.1) !important;
+}
+
+/* Link-urile pentru paginile de autentificare */
+.row.justify-content-center a {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm) !important;
+  display: inline-block !important;
+}
+
+.row.justify-content-center a:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU NAVBAR === */
+.navbar-brand {
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  transition: var(--transition) !important;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05) !important;
+  filter: brightness(1.1) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU DASHBOARD === */
+.dashboard-card,
+.stats-card {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 2rem !important;
+  transition: var(--transition) !important;
+}
+
+.dashboard-card:hover,
+.stats-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border-color: var(--accent) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU TOAST-URI === */
+.toast {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  backdrop-filter: blur(20px) !important;
+  padding: 1.5rem 2rem !important;
+  margin-bottom: 1rem !important;
+  transition: var(--transition) !important;
+}
+
+.toast.show {
+  animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.toast:hover {
+  transform: translateX(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+}
+
+.toast.bg-success {
+  border-left: 6px solid var(--success) !important;
+}
+
+.toast.bg-danger {
+  border-left: 6px solid var(--danger) !important;
+}
+
+/* === ANIMAȚII PREMIUM === */
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: scale(1.02);
+  }
+}
+
+/* Aplică animații la încărcarea paginii */
+.card, .tm-card, .panel {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* === STILURI PREMIUM PENTRU TOATE TABELELE === */
+.table {
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.table thead {
+  background: var(--accent-gradient) !important;
+}
+
+.table thead th {
+  color: white !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  padding: 1.25rem 1rem !important;
+  border: none !important;
+}
+
+.table tbody tr {
+  background: var(--card) !important;
+  transition: var(--transition) !important;
+}
+
+.table tbody tr:hover {
+  background: var(--accent-light) !important;
+  transform: scale(1.01) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--card) !important;
+  opacity: 0.95;
+}
+
+.table tbody tr:nth-child(even):hover {
+  background: var(--accent-light) !important;
+  opacity: 1;
+}
+
+/* === STILURI PREMIUM PENTRU TOATE FORMULARELE === */
+.form-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.form-label {
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.75rem !important;
+  font-size: 0.95rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.025em !important;
+}
+
+/* === STILURI PREMIUM PENTRU PAGINILE DE EROARE === */
+.error-page {
+  background: var(--bg) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.error-card {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  padding: 4rem !important;
+  max-width: 600px !important;
+  transition: var(--transition) !important;
+}
+
+.error-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+}
+
+.error-title {
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-size: 4rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 1rem !important;
+}
+
+.error-message {
+  color: var(--muted) !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 2rem !important;
+}
+
+/* === EFECTE PREMIUM FINALE PENTRU TOATE PAGINILE === */
+
+/* Efecte de loading premium */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.loading-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--card-border);
+  border-top: 4px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Efecte premium pentru scroll */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--card-border);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* Efecte premium pentru focus */
+*:focus {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Efecte premium pentru selecție text */
+::selection {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+}
+
+::-moz-selection {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+}
+
+/* Efecte premium pentru tooltip-uri */
+[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  color: var(--fg);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  z-index: 9999;
+  border: 2px solid var(--card-border);
+  margin-bottom: 8px;
+  pointer-events: none;
+}
+
+/* === MICROINTERACȚIUNI PREMIUM === */
+/* Efecte pentru click-uri */
+.btn:active,
+.badge:active,
+.card:active {
+  transform: scale(0.98) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* Efecte pentru hover pe link-uri */
+a:not(.btn):not(.navbar-brand):hover {
+  text-decoration: underline !important;
+  text-decoration-color: var(--accent) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+}
+
+/* Efecte premium pentru checkbox-uri și radio buttons */
+.form-check-input {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.form-check-input:checked {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 4px var(--accent-light) !important;
+  border-color: var(--accent) !important;
+}
+
+.form-check-label {
+  color: var(--fg) !important;
+  font-weight: 500 !important;
+  transition: var(--transition) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU ALERTELE ȘI MESAJELE === */
+.alert {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 1rem 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  transition: var(--transition) !important;
+}
+
+.alert:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.alert-success {
+  border-left: 6px solid var(--success) !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+}
+
+.alert-danger {
+  border-left: 6px solid var(--danger) !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+}
+
+.alert-warning {
+  border-left: 6px solid var(--warning) !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+}
+
+.alert-info {
+  border-left: 6px solid var(--accent) !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU PAGINAȚIA === */
+.pagination {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  overflow: hidden !important;
+}
+
+.page-link {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 2px solid var(--card-border) !important;
+  transition: var(--transition) !important;
+  padding: 0.75rem 1rem !important;
+  font-weight: 500 !important;
+}
+
+.page-link:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+  border-color: var(--accent) !important;
+}
+
+.page-item.active .page-link {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: white !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU BREADCRUMBS === */
+.breadcrumb {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 1rem 1.5rem !important;
+  transition: var(--transition) !important;
+}
+
+.breadcrumb-item a {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  transition: var(--transition) !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.breadcrumb-item a:hover {
+  background: var(--accent-light) !important;
+  transform: translateY(-1px) !important;
+}
+
+.breadcrumb-item.active {
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+}
+
+/* === EFECTE PREMIUM PENTRU DROPDOWNS === */
+.dropdown-menu {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-xl) !important;
+  padding: 0.5rem !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.dropdown-item {
+  color: var(--fg) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.75rem 1rem !important;
+  transition: var(--transition) !important;
+  font-weight: 500 !important;
+}
+
+.dropdown-item:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateX(4px) !important;
+}
+
+.dropdown-item:active {
+  background: var(--accent) !important;
+  color: white !important;
+}
+
+/* === EFECTE PREMIUM PENTRU MODALS === */
+.modal-content {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+.modal-header {
+  background: var(--accent-gradient) !important;
+  color: white !important;
+  border-bottom: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+}
+
+.modal-title {
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.modal-body {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  padding: 2rem !important;
+}
+
+.modal-footer {
+  background: var(--card) !important;
+  border-top: 2px solid var(--card-border) !important;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg) !important;
+  padding: 1.5rem 2rem !important;
+}
+
+/* === EFECTE PREMIUM PENTRU PROGRESS BARS === */
+.progress {
+  background: var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: inset var(--shadow) !important;
+  height: 12px !important;
+}
+
+.progress-bar {
+  background: var(--accent-gradient) !important;
+  border-radius: var(--radius) !important;
+  transition: var(--transition) !important;
+}
+
+.progress:hover .progress-bar {
+  filter: brightness(1.1) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU TABS === */
+.nav-tabs {
+  border-bottom: 2px solid var(--card-border) !important;
+}
+
+.nav-tabs .nav-link {
+  background: transparent !important;
+  color: var(--muted) !important;
+  border: 2px solid transparent !important;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  padding: 1rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: var(--transition) !important;
+}
+
+.nav-tabs .nav-link:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
+
+.nav-tabs .nav-link.active {
+  background: var(--card) !important;
+  color: var(--accent) !important;
+  border-color: var(--card-border) var(--card-border) var(--card) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU BADGES ȘI LABELS === */
+.label,
+.tag {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  border: 2px solid var(--accent) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.label:hover,
+.tag:hover {
+  transform: scale(1.05) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU LISTA DE TICKETE === */
+.ticket-row {
+  transition: var(--transition) !important;
+  border-radius: var(--radius) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.ticket-row:hover {
+  background: var(--accent-light) !important;
+  transform: translateX(8px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU SEARCH ȘI FILTERS === */
+.search-container,
+.filter-container {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 2rem !important;
+  margin-bottom: 2rem !important;
+  transition: var(--transition) !important;
+}
+
+.search-container:hover,
+.filter-container:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-xl) !important;
+  border-color: var(--accent) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU STATISTICI ȘI METRICI === */
+.metric-card,
+.stat-card {
+  background: var(--card) !important;
+  border: 2px solid var(--card-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 2rem !important;
+  text-align: center !important;
+  transition: var(--transition) !important;
+}
+
+.metric-card:hover,
+.stat-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-2xl) !important;
+  border-color: var(--accent) !important;
+}
+
+.metric-value,
+.stat-value {
+  font-size: 3rem !important;
+  font-weight: 700 !important;
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.metric-label,
+.stat-label {
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 0.875rem !important;
+}
+
+/* === EFECTE PREMIUM PENTRU SIDEBAR (dacă există) === */
+.sidebar {
+  background: var(--card) !important;
+  border-right: 2px solid var(--card-border) !important;
+  box-shadow: var(--shadow-lg) !important;
+  transition: var(--transition) !important;
+}
+
+.sidebar-item {
+  color: var(--fg) !important;
+  padding: 1rem 1.5rem !important;
+  border-radius: var(--radius) !important;
+  transition: var(--transition) !important;
+  margin: 0.25rem !important;
+}
+
+.sidebar-item:hover {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  transform: translateX(8px) !important;
+}
+
+.sidebar-item.active {
+  background: var(--accent) !important;
+  color: white !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* === EFECTE PREMIUM PENTRU FOOTER (dacă există) === */
+.footer {
+  background: var(--card) !important;
+  border-top: 2px solid var(--card-border) !important;
+  color: var(--muted) !important;
+  padding: 2rem 0 !important;
+  margin-top: 4rem !important;
+  text-align: center !important;
+}
+
+.footer a {
+  color: var(--accent) !important;
+  transition: var(--transition) !important;
+}
+
+.footer a:hover {
+  color: var(--accent-light) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* === ANIMAȚII PREMIUM PENTRU ÎNCĂRCAREA PAGINII === */
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Aplică animații la încărcarea paginii */
+.navbar {
+  animation: slideInFromLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.tm-header {
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.table {
+  animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.badge {
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* === RESPONSIVE PREMIUM === */
+@media (max-width: 768px) {
+  .tm-card, .card {
+    margin: 1rem !important;
+    padding: 1.5rem !important;
+  }
+  
+  .tm-header {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    text-align: center !important;
+  }
+  
+  .tm-actions {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  
+  .tm-btn-start,
+  .tm-btn-resolve,
+  .tm-btn-close,
+  .tm-btn-reopen,
+  .tm-btn-edit,
+  .tm-btn-delete {
+    width: 100% !important;
+  }
+}
+
+/* === TEMA PREMIUM FINALA === */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  scroll-behavior: smooth !important;
+}
+
+* {
+  box-sizing: border-box !important;
+}
+
+/* Efecte premium pentru toate elementele interactive */
+button, .btn, .badge, .card, .form-control, .form-select, a {
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+input, textarea, select {
+  user-select: text !important;
+}
+
+/* Efecte premium pentru starea disabled */
+.disabled, :disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(50%) !important;
+  transform: none !important;
+}
+
+/* === EFECTE PREMIUM PENTRU DARK MODE TOGGLE === */
+[data-theme-toggle] {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+[data-theme-toggle]::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: var(--accent-light) !important;
+  border-radius: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  transition: width 0.6s ease, height 0.6s ease !important;
+  z-index: -1 !important;
+}
+
+[data-theme-toggle]:hover::before {
+  width: 200% !important;
+  height: 200% !important;
+}
+
+/* === FINALIZARE DESIGN PREMIUM === */
+.premium-glow {
+  box-shadow: 0 0 20px var(--accent-light) !important;
+}
+
+.premium-border {
+  border: 2px solid transparent !important;
+  background: linear-gradient(var(--card), var(--card)) padding-box, 
+              var(--accent-gradient) border-box !important;
+}
+
+.premium-text {
+  background: var(--accent-gradient) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ========== ÎMBUNĂTĂȚIRI PENTRU ALINIEREA BUTOANELOR ========== */
+
+/* Container pentru butoanele de acțiune */
+.tm-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-wrap: wrap !important;
+  min-height: 38px !important; /* Înălțime consistentă pentru toate rândurile */
+}
+
+/* Form-uri pentru butoane - elimină spațiile albe */
+.tm-actions form {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-block !important;
+}
+
+/* Butoane cu dimensiuni consistente */
+.tm-actions .btn {
+  margin: 0 !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  border-radius: 0.375rem !important;
+  min-width: 60px !important; /* Lățime minimă consistentă */
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* Elimină spațiile albe între butoane */
+.tm-actions .btn + .btn,
+.tm-actions form + form,
+.tm-actions form + .btn,
+.tm-actions .btn + form {
+  margin-left: 0 !important;
+}
+
+/* Hover effects pentru butoane */
+.tm-actions .btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Stiluri specifice pentru butoanele de acțiune */
+.tm-btn-start {
+  background: var(--warning) !important;
+  border-color: var(--warning) !important;
+  color: white !important;
+}
+
+.tm-btn-resolve {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: white !important;
+}
+
+.tm-btn-close {
+  background: var(--muted) !important;
+  border-color: var(--muted) !important;
+  color: white !important;
+}
+
+.tm-btn-reopen {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: white !important;
+}
+
+.tm-btn-edit {
+  background: var(--muted) !important;
+  border-color: var(--muted) !important;
+  color: white !important;
+}
+
+.tm-btn-delete {
+  background: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: white !important;
+}
+
+/* Butonul Assign to me */
+.btn-outline-info {
+  background: var(--accent-light) !important;
+  border-color: var(--accent-light) !important;
+  color: white !important;
+}
+
+.btn-outline-info:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: white !important;
+}
+
+/* Responsive design pentru butoane */
+@media (max-width: 768px) {
+  .tm-actions {
+    justify-content: center !important;
+    gap: 0.25rem !important;
+  }
+  
+  .tm-actions .btn {
+    min-width: 50px !important;
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+}
+
+/* Elimină orice spațiu alb rămas */
+.tm-actions > *:empty {
+  display: none !important;
+}
+
+/* Asigură că toate butoanele au aceeași înălțime */
+.tm-actions .btn,
+.tm-actions form {
+  height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* === Saved Views unified toolbar === */
+.tm-savedviews-toolbar{
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+  background: var(--card) !important; color: var(--fg) !important;
+  border:1px solid var(--card-border) !important; border-radius: var(--radius) !important;
+  padding: 12px 16px; margin: 8px 0 16px 0; box-shadow: var(--shadow);
+}
+.tm-savedviews-select{ display:flex; align-items:center; gap:8px; margin:0; }
+.tm-savedviews-save{ display:flex; align-items:center; gap:8px; margin:0; }
+.tm-savedviews-toolbar .form-label{ margin:0; color: var(--muted); font-weight:600; }
+.tm-savedviews-toolbar .form-select,
+.tm-savedviews-toolbar .form-control{ width: 220px; }
+@media (max-width: 768px){
+  .tm-savedviews-toolbar .form-select,
+  .tm-savedviews-toolbar .form-control{ width: 160px; }
+}
+
+/* === User Chip styling === */
+.tm-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.375rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  color: var(--fg) !important;
+  background: var(--card) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  min-width: 80px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-shadow: var(--shadow) !important;
+  transition: all 0.2s ease !important;
+}
+
+.tm-chip:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Special styling for unassigned */
+.tm-chip:contains("-") {
+  color: var(--muted) !important;
+  font-style: italic !important;
+  background: var(--bg) !important;
+  border-color: var(--muted) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .tm-chip {
+    min-width: 60px !important;
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+}
+
+/* === FORMULAR MODERN ȘI PREMIUM === */
+.tm-form-container {
+  background: var(--tm-surface);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow);
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tm-form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tm-primary), var(--tm-cyan));
+  border-radius: var(--tm-radius) var(--tm-radius) 0 0;
+}
+
+.tm-form-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tm-text);
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.tm-form-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tm-primary), var(--tm-cyan));
+  border-radius: 2px;
+}
+
+.tm-form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.tm-form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--tm-text);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.tm-form-label.required::after {
+  content: ' *';
+  color: var(--tm-danger);
+  font-weight: 700;
+}
+
+.tm-form-input,
+.tm-form-select,
+.tm-form-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--tm-border);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: var(--tm-surface);
+  color: var(--tm-text);
+  font-family: inherit;
+}
+
+.tm-form-input:focus,
+.tm-form-select:focus,
+.tm-form-textarea:focus {
+  outline: none;
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+}
+
+.tm-form-input:hover,
+.tm-form-select:hover,
+.tm-form-textarea:hover {
+  border-color: var(--tm-primary);
+  transform: translateY(-1px);
+}
+
+.tm-form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.tm-form-help {
+  font-size: 0.875rem;
+  color: var(--tm-muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.tm-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tm-border);
+}
+
+.tm-btn {
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 120px;
+}
+
+.tm-btn-primary {
+  background: linear-gradient(135deg, var(--tm-primary), #1d4ed8);
+  color: white;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.tm-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.tm-btn-secondary {
+  background: var(--tm-surface);
+  color: var(--tm-text);
+  border: 2px solid var(--tm-border);
+}
+
+.tm-btn-secondary:hover {
+  background: var(--tm-border);
+  transform: translateY(-2px);
+}
+
+.tm-priority-guidelines {
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.tm-priority-guidelines h6 {
+  color: #0369a1;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.tm-priority-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.tm-priority-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.tm-priority-item strong {
+  color: #0369a1;
+  font-weight: 700;
+}
+
+/* === DARK MODE SUPPORT === */
+html.dark .tm-form-container {
+  background: var(--card);
+  border-color: var(--card-border);
+}
+
+html.dark .tm-form-title {
+  color: var(--fg);
+}
+
+html.dark .tm-form-label {
+  color: var(--fg);
+}
+
+html.dark .tm-form-input,
+html.dark .tm-form-select,
+html.dark .tm-form-textarea {
+  background: var(--card);
+  color: var(--fg);
+  border-color: var(--card-border);
+}
+
+html.dark .tm-form-input:focus,
+html.dark .tm-form-select:focus,
+html.dark .tm-form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+}
+
+html.dark .tm-form-help {
+  color: var(--muted);
+}
+
+html.dark .tm-form-buttons {
+  border-color: var(--card-border);
+}
+
+html.dark .tm-btn-primary {
+  background: linear-gradient(135deg, var(--accent), #00b894);
+  box-shadow: 0 4px 14px rgba(0, 212, 170, 0.3);
+}
+
+html.dark .tm-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+}
+
+html.dark .tm-btn-secondary {
+  background: var(--card);
+  color: var(--fg);
+  border-color: var(--card-border);
+}
+
+html.dark .tm-btn-secondary:hover {
+  background: var(--card-border);
+}
+
+html.dark .tm-priority-guidelines {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-color: var(--accent);
+}
+
+html.dark .tm-priority-guidelines h6 {
+  color: var(--accent);
+}
+
+html.dark .tm-priority-item {
+  background: rgba(30, 41, 59, 0.7);
+  color: var(--fg);
+}
+
+html.dark .tm-priority-item strong {
+  color: var(--accent);
+}

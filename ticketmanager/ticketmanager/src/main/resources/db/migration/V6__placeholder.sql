@@ -1,0 +1,2 @@
+-- Placeholder migration V6
+-- This migration was missing from the project but exists in the database

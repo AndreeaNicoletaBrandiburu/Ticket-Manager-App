@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Status badge -->
+  <span th:fragment="statusBadge(status)"
+        th:class="${status.name() == 'OPEN'        ? 'badge tm-badge badge-status-OPEN' :
+                 status.name() == 'IN_PROGRESS' ? 'badge tm-badge badge-status-IN_PROGRESS' :
+                 status.name() == 'RESOLVED'    ? 'badge tm-badge badge-status-RESOLVED' :
+                                                  'badge tm-badge badge-status-CLOSED'}"
+        th:text="${status}">STATUS</span>
+
+  <!-- Priority badge -->
+  <span th:fragment="priorityBadge(priority)"
+        class="tm-badge"
+        th:classappend="' badge-prio-' + ${priority}"
+        th:text="${priority}">PRIORITY</span>
+
+  <!-- User chip -->
+  <span th:fragment="userChip(user)"
+        class="tm-chip"
+        th:text="${user != null and user != '' ? user : '-'}">-</span>
+</body>
+</html>

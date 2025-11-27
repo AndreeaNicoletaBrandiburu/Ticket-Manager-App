@@ -1,0 +1,64 @@
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+    include-message: always
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ticketmanager
+    username: tm
+    password: tm
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_schema: ticketmanager
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    default-schema: ticketmanager
+    schemas: ticketmanager
+    validate-on-migrate: false
+  thymeleaf:
+    cache: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  mail:
+    host: ${MAIL_HOST:sandbox.smtp.mailtrap.io}
+    port: ${MAIL_PORT:2525}
+    username: ${MAIL_USERNAME:ffd8cc510cc20c}
+    password: ${MAIL_PASSWORD:e79dd920285844}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  uploads:
+    dir: uploads
+  selfRegistrationEnabled: true
+  passwordResetEnabled: true
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  email:
+    enabled: ${EMAIL_ENABLED:true}
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: INFO
+    com.example.ticketmanager: DEBUG
